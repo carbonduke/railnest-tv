@@ -16,6 +16,13 @@ Choose **Desktop settings → Set Railnest TV as default Home** to open Android'
 
 Design reference: [Android TV design guidelines](https://developer.android.com/design/ui/tv).
 
+The desktop page now reports system Home and Home Guard separately, including an enabled but not yet
+bound service. Use the guard row to open Accessibility settings, and follow the physical Home check.
+See [Home configuration and recovery](HOME-SETUP.md) for the optional ADB tool, first-install test
+artifacts and the pending RockTec RT-G2 Next / Android TV 14 validation. These changes do not imply
+that the MiTV-AFMU1 limitation above has been fixed on a physical TV.
+
 ## Upstream reference
 
 The [Aerial TV source snapshot used by this fork](https://github.com/pengchujin/aerial-tv/tree/b3abf8fb7569f7678c2e60e9afea72539df2b7a1) contains the original website, Lite app, and release tooling. Use the [Railnest TV installation prompt](../prompt.md) for this fork. The technical notes under this directory record upstream firmware observations and should be read in that context.
+

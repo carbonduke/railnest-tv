@@ -1,11 +1,6 @@
 package app.orchard.tv.ui.home
 
-import android.app.role.RoleManager
 import android.content.ActivityNotFoundException
-import android.content.Intent
-import android.content.pm.PackageManager
-import android.os.Build
-import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
@@ -41,9 +36,12 @@ import androidx.tv.material3.*
 import app.orchard.tv.R
 import app.orchard.tv.settings.AerialSettings
 import app.orchard.tv.settings.Effects
+import app.orchard.tv.system.HomeSetup
+import app.orchard.tv.system.SystemProbe
 import app.orchard.tv.wallpaper.WallpaperKind
 import app.orchard.tv.wallpaper.Wallpapers
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 private enum class DesktopPage { Settings, Wallpapers, Phone }
@@ -78,26 +76,46 @@ internal fun FigmaWallpaper(
     val openOptions: (SettingOptions) -> Unit = { options = it }
     var page by remember { mutableStateOf(DesktopPage.Settings) }
     var fromPhone by remember { mutableStateOf(false) }
-    val home = remember { Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME) }
-    fun defaultHomeStatus(): Int {
-        val resolved = context.packageManager.resolveActivity(home, PackageManager.MATCH_DEFAULT_ONLY)
-        if (resolved?.activityInfo?.packageName == context.packageName) return R.string.figma_default_home_active
-        if (Build.VERSION.SDK_INT >= 29 && context.getSystemService(RoleManager::class.java)
-                ?.isRoleHeld(RoleManager.ROLE_HOME) == true) {
-            return R.string.figma_default_home_overridden
-        }
-        return R.string.figma_default_home_inactive
-    }
-    var homeStatus by remember(context) { mutableIntStateOf(defaultHomeStatus()) }
+    var setup by remember(context) { mutableStateOf(HomeSetup.read(context)) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
+    var resumed by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
     DisposableEffect(context, lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) homeStatus = defaultHomeStatus()
+            if (event == Lifecycle.Event.ON_RESUME) resumed = true
+            if (event == Lifecycle.Event.ON_PAUSE) resumed = false
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
-    val defaultValue = stringResource(homeStatus)
+    // Binding can finish after returning from Accessibility settings. Poll only while this page is visible.
+    LaunchedEffect(context, resumed, page) {
+        if (!resumed || page != DesktopPage.Settings) return@LaunchedEffect
+        while (true) {
+            setup = withContext(Dispatchers.Default) { HomeSetup.read(context) }
+            delay(1_500)
+        }
+    }
+    val defaultValue = stringResource(when (setup.home) {
+        HomeSetup.Home.Default -> R.string.figma_default_home_active
+        HomeSetup.Home.Overridden -> R.string.figma_default_home_overridden
+        HomeSetup.Home.NotDefault -> R.string.figma_default_home_inactive
+        HomeSetup.Home.Unknown -> R.string.home_setup_unknown
+    })
+    val guardValue = stringResource(when (setup.guard) {
+        HomeSetup.Guard.Running -> R.string.home_guard_running
+        HomeSetup.Guard.Waiting -> R.string.home_guard_waiting
+        HomeSetup.Guard.Off -> R.string.home_guard_off
+    })
+    fun openSetupSettings(intent: android.content.Intent?) {
+        try {
+            if (intent == null) throw ActivityNotFoundException()
+            context.startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(context, R.string.home_setup_settings_unavailable, Toast.LENGTH_LONG).show()
+        } catch (_: SecurityException) {
+            Toast.makeText(context, R.string.home_setup_settings_unavailable, Toast.LENGTH_LONG).show()
+        }
+    }
 
     if (page == DesktopPage.Phone) {
         FigmaWallpaperQr(onDismiss = { fromPhone = true; page = DesktopPage.Settings })
@@ -175,13 +193,27 @@ internal fun FigmaWallpaper(
                         item {
                             DesktopAction(R.string.figma_default_home, R.drawable.figma_drawer_home,
                                 value = defaultValue, detail = focusedRow, hint = R.string.figma_default_home_hint) {
-                                try {
-                                    context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
-                                } catch (_: ActivityNotFoundException) {
-                                    Toast.makeText(context, R.string.figma_default_home_unavailable, Toast.LENGTH_LONG).show()
-                                } catch (_: SecurityException) {
-                                    Toast.makeText(context, R.string.figma_default_home_unavailable, Toast.LENGTH_LONG).show()
-                                }
+                                openSetupSettings(SystemProbe.homeSettingsIntent(context))
+                            }
+                        }
+                        item {
+                            DesktopAction(R.string.guard_name, R.drawable.figma_drawer_home,
+                                value = guardValue, detail = focusedRow, hint = R.string.home_guard_hint) {
+                                openSetupSettings(SystemProbe.guardSettingsIntent(context))
+                            }
+                        }
+                        item {
+                            DesktopAction(R.string.home_verify_remote, R.drawable.figma_symbol_check,
+                                detail = focusedRow, hint = R.string.home_verify_remote_hint) {
+                                Toast.makeText(context, R.string.home_verify_remote_hint, Toast.LENGTH_LONG).show()
+                            }
+                        }
+                        item {
+                            DesktopAction(R.string.home_restore, R.drawable.figma_drawer_settings,
+                                detail = focusedRow, hint = R.string.home_restore_hint) {
+                                // Open the guard settings first if active, so it will not redirect a visit to stock Home.
+                                openSetupSettings(if (setup.guard != HomeSetup.Guard.Off)
+                                    SystemProbe.guardSettingsIntent(context) else SystemProbe.homeSettingsIntent(context))
                             }
                         }
                         item {
@@ -429,3 +461,4 @@ private fun WallpaperGrid(first: FocusRequester) {
         }
     }
 }
+

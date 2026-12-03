@@ -1,0 +1,59 @@
+name: Home setup checks
+on:
+  push:
+    branches: ["codex/home-setup-rocktec"]
+  pull_request:
+    branches: [railnest]
+permissions:
+  contents: read
+concurrency:
+  group: home-setup-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Test ADB configuration and recovery
+        run: python3 -m unittest discover -s tools/tests -v
+      - name: Build and test release variants
+        run: bash gradlew :app:assembleStandardRelease :app:testStandardReleaseUnitTest :app:assembleGuardRelease
+      - name: Package first-install test APKs and dex metadata
+        shell: python
+        run: |
+          import hashlib, pathlib, shutil, zipfile
+          out = pathlib.Path('test-build')
+          out.mkdir()
+          for flavor in ('standard', 'guard'):
+              apk, = pathlib.Path(f'app/build/outputs/apk/{flavor}/release').glob('*.apk')
+              folder = out / flavor
+              folder.mkdir()
+              shutil.copy2(apk, folder / 'railnest-tv.apk')
+              with zipfile.ZipFile(apk) as archive:
+                  # Android TV 14 uses profile format 015 (the bundled 31.dm).
+                  (folder / 'railnest-tv.dm').write_bytes(archive.read('assets/aerial-dm/31.dm'))
+          (out / 'SHA256SUMS.txt').write_text(''.join(
+              f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(out)}\n'
+              for p in sorted(out.rglob('*')) if p.is_file()))
+      - uses: actions/upload-artifact@v4
+        with:
+          name: railnest-tv-first-install-test
+          path: test-build/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home-setup-test-reports
+          path: app/build/reports/tests/
+          retention-days: 14

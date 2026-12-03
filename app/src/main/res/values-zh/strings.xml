@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="home_setup_unknown">无法读取状态</string>
+    <string name="home_guard_running">正在运行</string>
+    <string name="home_guard_waiting">已启用，等待服务运行</string>
+    <string name="home_guard_off">未开启</string>
+    <string name="home_guard_hint">如果主页键仍打开原桌面，请在无障碍设置中开启 Railnest TV 桌面守护。它会从原桌面跳转到 Railnest TV，不读取屏幕内容。</string>
+    <string name="home_verify_remote">验证遥控器主页键</string>
+    <string name="home_verify_remote_hint">先打开其他应用，再按遥控器实体主页键，确认是否回到 Railnest TV。重启和待机唤醒需要分别验证。</string>
+    <string name="home_restore">恢复原桌面</string>
+    <string name="home_restore_hint">先在无障碍设置中关闭 Railnest TV 桌面守护，再到系统设置选择原桌面。如果通过电脑工具配置，请使用其 restore 命令恢复。</string>
+    <string name="home_setup_settings_unavailable">这台设备无法打开此设置页面。</string>
     <string name="figma_start_ambient_hint">立即启动系统自带的氛围屏保。</string>
     <string name="figma_start_ambient">启动屏保</string>
     <string name="figma_saver_settings">屏保设置</string>
     <string name="figma_default_home">将 Railnest TV 设为默认桌面</string>
-    <string name="figma_default_home_hint">在系统设置中选择 Railnest TV 作为主屏幕应用。以后也可以在同一页面切换桌面。</string>
+    <string name="figma_default_home_hint">在系统设置中选择 Railnest TV，然后验证实体主页键。此处状态仅反映系统设置。</string>
     <string name="figma_default_home_active">已设为默认</string>
     <string name="figma_default_home_inactive">未设为默认</string>
-    <string name="figma_default_home_overridden">系统已选择 Railnest TV，但仍会打开其他桌面。</string>
+    <string name="figma_default_home_overridden">系统已选择，但主页仍指向其他应用。</string>
     <string name="figma_default_home_unavailable">这台设备无法打开系统的默认桌面设置。</string>
     <string name="figma_visual_wallpaper">视觉 %d</string>
     <string name="figma_landscape_wallpaper">风景 %d</string>
@@ -360,3 +370,4 @@
     <string name="kids_warn">还能看 %d 分钟</string>
     <string name="kids_warn_break">%d 分钟后休息一下</string>
 </resources>
+
