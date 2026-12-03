@@ -80,6 +80,37 @@ class HomeTests(unittest.TestCase):
             home.configure(self.adb, "default", self.path)
         self.assertEqual(previous, self.adb.owner)
 
+    def test_recovery_rescues_setup_wizard_fallback(self):
+        previous = self.adb.owner
+        state = home.configure(self.adb, "default", self.path)
+        self.adb.owner = "com.google.android.tungsten.setupwraith/a.RecoveryActivity"
+        home.restore(self.adb, self.path, state)
+        self.assertEqual(previous, self.adb.owner)
+
+    def test_record_is_on_disk_before_home_is_changed(self):
+        set_home = self.adb.set_home
+        def checked(component):
+            state = json.loads(self.path.read_text())
+            self.assertEqual("prepared", state["phase"])
+            self.assertEqual(self.adb.owner, state["previous_home"])
+            set_home(component)
+        self.adb.set_home = checked
+        home.configure(self.adb, "default", self.path)
+
+    def test_failure_after_guard_write_recovers_only_our_entry(self):
+        put = self.adb.put
+        failed = False
+        def interrupted(key, value):
+            nonlocal failed
+            put(key, value)
+            if key == home.SERVICE_LIST and not failed:
+                failed = True
+                raise home.HomeError("Lost acknowledgement")
+        self.adb.put = interrupted
+        with self.assertRaisesRegex(home.HomeError, "Previous settings restored"):
+            home.configure(self.adb, "guard", self.path)
+        self.assertEqual("reader.app/.Reader", self.adb.get(home.SERVICE_LIST))
+
     def test_start_failure_never_writes_settings(self):
         self.adb.started_ok = False
         previous = self.adb.owner

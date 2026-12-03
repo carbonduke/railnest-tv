@@ -134,6 +134,10 @@ def restore(adb, path, state):
             raise HomeError("Recovery record has no restorable Home")
         if current == ACTIVITY and previous != ACTIVITY:
             adb.set_home(previous)
+        elif not restorable(current):
+            # A rejected preference can fall through to the chooser or setup wizard. It is not
+            # a newer usable Home choice, and leaving it there would defeat this recovery.
+            adb.set_home(previous)
         elif current != previous:
             raise HomeError("Home changed since setup; refusing to overwrite a newer choice")
     elif state["mode"] == "guard":
@@ -142,7 +146,10 @@ def restore(adb, path, state):
             # Remove only the service this tool added, keeping services enabled afterwards.
             remaining = [s for s in entries(current) if not is_guard(s)]
             if has_guard(current):
-                adb.put(SERVICE_LIST, ":".join(remaining) if remaining else state["services_before"] if not entries(state["services_before"]) else "")
+                restored_list = ":".join(remaining)
+                if not remaining and not entries(state["services_before"]):
+                    restored_list = state["services_before"]
+                adb.put(SERVICE_LIST, restored_list)
             # Do not turn accessibility off while another service is enabled.
             if not remaining and adb.get("accessibility_enabled") == "1":
                 adb.put("accessibility_enabled", state["accessibility_before"])
