@@ -1,5 +1,10 @@
 # Railnest TV
 
+Home settings now reports the system default and the accessibility Home Guard separately. See
+[Home setup and recovery](docs/HOME-SETUP.md) for the optional ADB tool and first-install test builds.
+RockTec RT-G2 Next (owner-reported Google TV / Android TV 14) is the current hardware validation
+target; installation, physical Home, restart and wake results are still pending.
+
 [简体中文](README.md) · [Releases](https://github.com/carbonduke/railnest-tv/releases) · [Installation prompt (Chinese)](prompt.md)
 
 Railnest TV is an open-source Android TV launcher made for a remote. It uses Android TV Material components for its Home screen, navigation drawer, app library, and settings. It is a fork of [Aerial TV](https://github.com/pengchujin/aerial-tv).
@@ -32,3 +37,4 @@ Use JDK 17 and Android SDK 36. Run `./gradlew :app:assembleStandardDebug` from t
 [carbonduke](https://github.com/carbonduke) maintains Railnest TV. OpenAI Codex assisted with implementation and testing. The code retains the [MIT license and upstream copyright notices](LICENSE). [CleanYourTV](https://github.com/Gathin23/cleanyourtv) informed device compatibility and recovery documentation. The [third-party notices](app/src/main/assets/licenses/THIRD-PARTY.md) and [wallpaper credits](app/src/main/assets/figma-wallpapers/SOURCES.md) list content licenses and authors.
 
 Use [Issues](https://github.com/carbonduke/railnest-tv/issues) to report device compatibility or bugs. Include the device model, firmware, Android version, CPU ABI, and steps to reproduce.
+

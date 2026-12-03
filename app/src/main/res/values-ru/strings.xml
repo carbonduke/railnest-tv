@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="home_setup_unknown">Статус недоступен</string>
+    <string name="home_guard_running">Работает</string>
+    <string name="home_guard_waiting">Включено; ожидание службы</string>
+    <string name="home_guard_off">Выключено</string>
+    <string name="home_guard_hint">Если кнопка «Домой» открывает прежний экран, включите защиту Railnest TV в специальных возможностях. Она перенаправляет с прежнего экрана и не читает содержимое экрана.</string>
+    <string name="home_verify_remote">Проверить кнопку «Домой»</string>
+    <string name="home_verify_remote_hint">Откройте другое приложение, затем нажмите «Домой» на пульте. Убедитесь, что появился Railnest TV. Отдельно проверьте перезагрузку и выход из режима ожидания.</string>
+    <string name="home_restore">Вернуть прежний экран</string>
+    <string name="home_restore_hint">Сначала выключите защиту Railnest TV в специальных возможностях, затем выберите прежний домашний экран в настройках системы. После настройки с компьютера используйте команду restore.</string>
+    <string name="home_setup_settings_unavailable">Эта страница настроек недоступна на устройстве.</string>
     <string name="figma_start_ambient_hint">Включить системную заставку сейчас.</string>
     <string name="figma_start_ambient">Запустить заставку</string>
     <string name="figma_saver_settings">Настройки заставки</string>
     <string name="figma_default_home">Сделать Railnest TV главным экраном</string>
-    <string name="figma_default_home_hint">Выберите Railnest TV главным экраном в системных настройках. Там же можно изменить выбор.</string>
+    <string name="figma_default_home_hint">Выберите Railnest TV в настройках системы, затем проверьте кнопку «Домой» на пульте. Статус отражает только настройку системы.</string>
     <string name="figma_default_home_active">По умолчанию</string>
     <string name="figma_default_home_inactive">Не выбрано</string>
-    <string name="figma_default_home_overridden">Выбрано в настройках, но открывается другой главный экран.</string>
+    <string name="figma_default_home_overridden">Выбрано в настройках; система направляет на другой экран.</string>
     <string name="figma_default_home_unavailable">На этом устройстве настройки главного экрана недоступны.</string>
     <string name="figma_visual_wallpaper">Абстракция %d</string>
     <string name="figma_landscape_wallpaper">Пейзаж %d</string>
@@ -353,3 +363,4 @@
     <string name="kids_warn">Осталось %d мин</string>
     <string name="kids_warn_break">Перерыв через %d мин</string>
 </resources>
+

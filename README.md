@@ -42,6 +42,10 @@ Railnest TV 是一款为遥控器设计的开源 Android TV 桌面。打开 Rail
 
 如果要让助手指导安装，可复制[通用安装提示词](prompt.md)。其中包含设备识别、ABI 检查、安装失败时的判断和默认桌面的恢复步骤。
 
+桌面设置会分别显示系统默认桌面状态与桌面守护的运行状态。如果系统选择器保存成功，但实体 Home 仍打开 Google TV，可从「Railnest TV 桌面守护」进入无障碍设置。开启后确认状态为「正在运行」，再验证实体 Home。恢复时先关闭守护，再选择原桌面。
+
+需要通过电脑配置时，参见[默认桌面、ADB 配置与恢复](docs/HOME-SETUP.md)。工具提供只读状态查询、设置默认桌面、启用守护和按记录恢复，保留其他无障碍服务，不会自动停用原桌面或设置向导。本轮目标设备是 RockTec RT-G2 Next（用户报告 Google TV / Android TV 14），实际安装、按键、重启与唤醒结果仍待实机记录。
+
 ### 遥控器操作
 
 | 操作 | 按键 |
@@ -85,3 +89,4 @@ Railnest TV 是一款为遥控器设计的开源 Android TV 桌面。打开 Rail
 欢迎在 [Issues](https://github.com/carbonduke/railnest-tv/issues) 分享实测结果或提出改进。报告兼容性时，写明电视型号、Android 版本、固件号、ABI、Railnest TV 版本、安装方式和复现步骤。反馈 Home 行为时，请分别记录实体 Home、重启、从桌面唤醒和从其他应用唤醒的结果。
 
 公开截图或日志前，请遮住本地 IP、Wi-Fi 名称、账户信息和二维码链接。提交代码时请说明改动和验证方式，并遵守 [GitHub 社区指南](https://docs.github.com/en/site-policy/github-terms/github-community-guidelines)。
+

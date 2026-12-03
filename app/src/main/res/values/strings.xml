@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="home_setup_unknown">Status unavailable</string>
+    <string name="home_guard_running">Running</string>
+    <string name="home_guard_waiting">Enabled; waiting for service</string>
+    <string name="home_guard_off">Off</string>
+    <string name="home_guard_hint">If Home still opens the original launcher, enable Railnest TV Home Guard in Accessibility. It redirects the original home screen and does not read screen content.</string>
+    <string name="home_verify_remote">Check the Home button</string>
+    <string name="home_verify_remote_hint">Open another app, then press Home on the physical remote. Confirm that Railnest TV appears. Also check a restart and wake from standby separately.</string>
+    <string name="home_restore">Restore the original Home</string>
+    <string name="home_restore_hint">First turn off Railnest TV Home Guard in Accessibility, then choose the original Home in system settings. If configured with the computer tool, use its restore command.</string>
+    <string name="home_setup_settings_unavailable">This settings page is unavailable on this device.</string>
     <string name="figma_start_ambient_hint">Start the system screensaver now.</string>
     <string name="figma_start_ambient">Start screensaver</string>
     <string name="figma_saver_settings">Screensaver settings</string>
     <string name="figma_default_home">Set Railnest TV as default Home</string>
-    <string name="figma_default_home_hint">Choose Railnest TV as your Home app in system settings. You can switch back there at any time.</string>
+    <string name="figma_default_home_hint">Choose Railnest TV in system settings, then check the physical Home button. The status reports the system setting only.</string>
     <string name="figma_default_home_active">Default</string>
     <string name="figma_default_home_inactive">Not set</string>
-    <string name="figma_default_home_overridden">Selected in settings, but another Home app still opens.</string>
+    <string name="figma_default_home_overridden">Selected in settings; Home resolves to another app.</string>
     <string name="figma_default_home_unavailable">Default Home settings are unavailable on this device.</string>
     <string name="figma_visual_wallpaper">Visual %d</string>
     <string name="figma_landscape_wallpaper">Landscape %d</string>
@@ -361,3 +371,4 @@
     <string name="kids_warn">%d min of TV left</string>
     <string name="kids_warn_break">A break in %d min</string>
 </resources>
+

@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="home_setup_unknown">Күй қолжетімсіз</string>
+    <string name="home_guard_running">Жұмыс істеп тұр</string>
+    <string name="home_guard_waiting">Қосылған; қызмет күтілуде</string>
+    <string name="home_guard_off">Өшірулі</string>
+    <string name="home_guard_hint">Басты экран түймесі бұрынғы экранды ашса, арнайы мүмкіндіктерден Railnest TV қорғанысын қосыңыз. Ол бұрынғы экраннан Railnest TV-ге ауыстырады және экран мазмұнын оқымайды.</string>
+    <string name="home_verify_remote">Басты экран түймесін тексеру</string>
+    <string name="home_verify_remote_hint">Басқа қолданбаны ашып, пульттегі басты экран түймесін басыңыз. Railnest TV ашылғанын тексеріңіз. Қайта іске қосу мен күту режимінен оянуды бөлек тексеріңіз.</string>
+    <string name="home_restore">Бұрынғы экранды қайтару</string>
+    <string name="home_restore_hint">Алдымен арнайы мүмкіндіктерден Railnest TV қорғанысын өшіріңіз, содан кейін жүйе баптауларынан бұрынғы басты экранды таңдаңыз. Компьютер құралымен бапталса, restore пәрменін қолданыңыз.</string>
+    <string name="home_setup_settings_unavailable">Бұл баптаулар беті құрылғыда қолжетімсіз.</string>
     <string name="figma_start_ambient_hint">Жүйелік экран сақтағышын қазір іске қосу.</string>
     <string name="figma_start_ambient">Экран сақтағышын іске қосу</string>
     <string name="figma_saver_settings">Экран сақтағышының параметрлері</string>
     <string name="figma_default_home">Railnest TV қолданбасын негізгі экран ету</string>
-    <string name="figma_default_home_hint">Жүйе параметрлерінде Railnest TV қолданбасын негізгі экран ретінде таңдаңыз. Таңдауды сол жерде қайта өзгерте аласыз.</string>
+    <string name="figma_default_home_hint">Жүйе баптауларынан Railnest TV таңдап, пульттің басты экран түймесін тексеріңіз. Күй тек жүйе баптауын көрсетеді.</string>
     <string name="figma_default_home_active">Әдепкі</string>
     <string name="figma_default_home_inactive">Таңдалмаған</string>
-    <string name="figma_default_home_overridden">Параметрде таңдалған, бірақ басқа негізгі экран ашылады.</string>
+    <string name="figma_default_home_overridden">Баптауларда таңдалған; жүйе басқа экранға бағыттайды.</string>
     <string name="figma_default_home_unavailable">Бұл құрылғыда негізгі экран параметрлері қолжетімсіз.</string>
     <string name="figma_visual_wallpaper">Абстракция %d</string>
     <string name="figma_landscape_wallpaper">Пейзаж %d</string>
@@ -353,3 +363,4 @@
     <string name="kids_warn">%d мин қалды</string>
     <string name="kids_warn_break">%d минуттан кейін үзіліс</string>
 </resources>
+

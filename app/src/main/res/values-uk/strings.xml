@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="home_setup_unknown">Стан недоступний</string>
+    <string name="home_guard_running">Працює</string>
+    <string name="home_guard_waiting">Увімкнено; очікування служби</string>
+    <string name="home_guard_off">Вимкнено</string>
+    <string name="home_guard_hint">Якщо кнопка «Додому» відкриває попередній екран, увімкніть захист Railnest TV у спеціальних можливостях. Він перенаправляє з попереднього екрана та не читає вміст екрана.</string>
+    <string name="home_verify_remote">Перевірити кнопку «Додому»</string>
+    <string name="home_verify_remote_hint">Відкрийте інший застосунок і натисніть «Додому» на пульті. Переконайтеся, що з’явився Railnest TV. Окремо перевірте перезавантаження та вихід з очікування.</string>
+    <string name="home_restore">Повернути попередній екран</string>
+    <string name="home_restore_hint">Спочатку вимкніть захист Railnest TV у спеціальних можливостях, потім виберіть попередній домашній екран у системних налаштуваннях. Після налаштування з комп’ютера використайте команду restore.</string>
+    <string name="home_setup_settings_unavailable">Ця сторінка налаштувань недоступна на пристрої.</string>
     <string name="figma_start_ambient_hint">Увімкнути системну заставку зараз.</string>
     <string name="figma_start_ambient">Запустити заставку</string>
     <string name="figma_saver_settings">Налаштування заставки</string>
     <string name="figma_default_home">Зробити Railnest TV головним екраном</string>
-    <string name="figma_default_home_hint">Виберіть Railnest TV головним екраном у налаштуваннях системи. Там само можна змінити вибір.</string>
+    <string name="figma_default_home_hint">Виберіть Railnest TV у системних налаштуваннях і перевірте кнопку «Додому» на пульті. Стан відображає лише налаштування системи.</string>
     <string name="figma_default_home_active">За умовчанням</string>
     <string name="figma_default_home_inactive">Не вибрано</string>
-    <string name="figma_default_home_overridden">Вибрано в налаштуваннях, але відкривається інший головний екран.</string>
+    <string name="figma_default_home_overridden">Вибрано в налаштуваннях; система спрямовує на інший екран.</string>
     <string name="figma_default_home_unavailable">На цьому пристрої налаштування головного екрана недоступні.</string>
     <string name="figma_visual_wallpaper">Абстракція %d</string>
     <string name="figma_landscape_wallpaper">Пейзаж %d</string>
@@ -353,3 +363,4 @@
     <string name="kids_warn">Лишилося %d хв</string>
     <string name="kids_warn_break">Перерва за %d хв</string>
 </resources>
+
